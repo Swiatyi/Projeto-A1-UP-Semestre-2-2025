@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas Cronos</title>
+    <style>
+        * { 
+            margin: 0; /* Remove todas as margens padrões*/
+            padding: 0; /* Remove todas os espaçanmentos padrões*/
+            box-sizing: border-box; /* Faz com que larguras e alturas considerem o padding e a borda */
+        }
+        
+        label{ /* Para as labels (rótulo), básicamente os "títulos" em cima dos formularios como "Nome do Cliente" */
+            color: #ead466;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body { /* O padrão da maior parte da página*/
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: black;
+            min-height: 100vh; /* Que o body ocupe no mínimo a altura total da tela */
+            padding: 20px; /* Espaçamento */
+        }
+
+        .container { /* Classse feita só para centralização e para limitar as larguras */
+            max-width: 1400px; /* Largura máxima */
+            margin: 0 auto; /* Centralizar o container na página */
+        }
+
+        header {
+            background-image: url('imagem/Background.jpeg');
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .welcome img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .boasvindas {
+            color: #ead466;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .cadastro, .card, .research {
+            background-image: url('imagem/Background.jpeg');
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .cadastro h2, .card h2, .research h2 {
+            color: #ead466;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            border-bottom: 3px solid #c8a51b;
+            padding-bottom: 10px;
+        }
+
+        table { /* Pdrão para as tabelas */
+            width: 100%;
+            border-collapse: collapse; /* Collapse é para unir as células */
+        }
+
+        .cadastro table td,
+        .card table td {
+            padding: 10px;
+            vertical-align: top; /* Alinha o conteúdo no topo das células */
+
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #9E6924;
+            background-color: #ffffffdb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease; /* Suaviza animações ao focar (clicar) */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus { /* Estilo quando o campo está focado (clicado) */
+            outline: none;
+            border-color: #eae166;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input[readonly] { /* Campos de leitura */
+            background-color: #ffffffdb;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #999;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #bf904ad6 0%, #aa900fd3 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-success:hover { /* Hover é para quando o mouse tá parado em cima do botão*/
+            transform: translateY(-2px); /* Levanta o botão um pouquinho para dar a sensação de "clicável" */
+            box-shadow: 0 5px 20px rgba(188, 114, 29, 0.385);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #bf904ad6 0%, #aa900fd3);
+            color: white;
+        }
+
+        .btn-primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(188, 114, 29, 0.385);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #bf904ad6 0%, #aa900fd3);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(188, 114, 29, 0.385);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #bf904ad6 0%, #aa900fd3);
+            color: white;
+            padding: 8px 16px;
+            font-size: 12px;
+            margin-right: 5px;
+            margin: 5px;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg,#bf904ad6 0%, #aa900fd3);
+            color: white;
+            padding: 8px 16px;
+            font-size: 12px;
+            margin: 5px;
+        }
+
+        .research table {
+            margin-top: 20px;
+        }
+
+        .research thead {
+            background: linear-gradient(135deg, #d2b948 0%, #ae7804 100%);
+            color: white;
+        }
+
+        .research th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase; /* Tranformar todos os caracteres em caixa alta (no cabeçalho)*/
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Deixa o canto superior esquerdo do título da tabela (primeiro <th>) arredondado */
+        .research thead tr th:first-child {
+            border-top-left-radius: 8px;
+        }
+        /* Deixa o canto superior direito do título da tabela (último <th>) arredondado */
+        .research thead tr th:last-child {
+            border-top-right-radius: 8px;
+        }
+
+        /* Cada linha do corpo da tabela ganha uma linha separadora embaixo e uma transição suave para quando mudar de cor */
+        .research tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background-color 0.2s ease;
+        }
+
+        .research tbody tr:hover {
+            background-color: #6f5e007e;
+        }
+
+        .research tbody td {
+            padding: 15px;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        /* @media screen é para a página ser responsiva, isso acontecerá para telas menores que 1024px: */
+        @media screen and (max-width: 1024px) { 
+            .boasvindas {
+                font-size: 2em; /* reduz o tamanho da fonte */
+            }
+            
+            .cadastro table td,
+            .card table td {
+                display: block;
+                width: 100%;
+                padding: 5px 0;
+            }
+            
+            .cadastro table tr,
+            .card table tr {
+                display: block;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .cadastro, .card, .research {
+                padding: 20px;
+            }
+            
+            .boasvindas {
+                font-size: 1.5em;
+            }
+            
+            .cadastro h2, .card h2, .research h2 {
+                font-size: 1.4em;
+            }
+            
+            .research {
+                overflow-x: auto;
+            }
+            
+            .research table {
+                min-width: 800px;
+            }
+            
+            button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .welcome img {
+                max-width: 80px;
+            }
+            
+            .boasvindas {
+                font-size: 1.2em;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            .cadastro h2, .card h2, .research h2 {
+                font-size: 1.2em;
+            }
+            
+            input, select, textarea, button {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="welcome">
+                <img style="width: 10%;" src="/imagem/Logo Cronos.jpeg" alt="Logo Cronos">
+            </div>
+            <h1 class="boasvindas">Bem-vindo ao Reservas Cronos!</h1>
+        </header>
+
+        <!-- CREATE/UPDATE -->
+        <div class="cadastro">
+            <h2 id="tituloForm">Nova Reserva</h2>
+            <!-- Tabela para cadastrar nova reserva -->
+            <table>
+                <!-- Table row = Linha da tabela -->
+                <tr> 
+                    <!-- Table data = Dado da tabela / Label = Rótulo (Descrever o rótulo) / Input = Campo onde o usuário digita informações / Read Only = Apenas leitura (Não é um campo para o usuário colocar alguma informação)-->
+                    <td><label>Identificação da Locação</label><input id="Id" class="form-control form-control-readonly" placeholder="ID (gerado automaticamente)" readonly /></td>
+                    <td><label>Nome do Cliente</label><input id="Nome" class="form-control" placeholder="Seu nome" /></td>
+                    <td><label>Telefone do Cliente</label><input id="Telefone" class="form-control" placeholder="Seu telefone" /></td>
+                    <td><label>Dia de Locação Incial</label><input id="DataInicio" class="form-control" placeholder="Data do começo da reserva" type="date" /></td>
+                </tr>
+                <tr>
+                    <td><label>Quantidade de Dias Alugados</label><input id="DiasAlugados" class="form-control" placeholder="Quantidade de dias" type="number" min="1" /></td>
+                    <td><label>Tamanho</label><input id="Tamanho" class="form-control form-control-readonly" placeholder="Tamanho" readonly /></td>
+                    <td>
+                        <!-- Select = Caixa de seleção com opções / Option = Cada opção disponível -->
+                        <select id="NomeLocal" class="form-control">
+                            <option value="">Selecione a sala</option>
+                            <option>Salão Ouro Branco</option>
+                            <option>Espaço Bella Festa</option>
+                            <option>Salão Imperial</option>
+                            <option>Salão Jardim Encantado</option>
+                            <option>Espaço Premier</option>
+                            <option>Salão Diamante</option>
+                            <option>Espaço Viva Eventos</option>
+                            <option>Salão Harmonia</option>
+                            <option>Espaço Estilo & Festa</option>
+                            <option>Salão Crystal</option>
+                            <option>Espaço Real</option>
+                            <option>Salão do Lago</option>
+                            <option>Espaço Aurora</option>
+                            <option>Salão Elite</option>
+                            <option>Espaço Bela Vista</option>
+                            <option>Salão Garden Hall</option>
+                            <option>Espaço Celebration</option>
+                            <option>Salão Villa Real</option>
+                            <option>Espaço Golden</option>
+                            <option>Salão Riviera</option>
+                            <option>Espaço Diamantina</option>
+                            <option>Salão Mirante</option>
+                            <option>Espaço Platinum</option>
+                            <option>Salão Roma</option>
+                            <option>Espaço Magnólia</option>
+                            <option>Salão Harmonia II</option>
+                            <option>Espaço Grand Palace</option>
+                            <option>Salão Versatille</option>
+                            <option>Espaço Allegro</option>
+                            <option>Salão Imperial II</option>
+                            <option>Espaço Aurora II</option>
+                            <option>Salão Bela Arte</option>
+                            <option>Espaço Monte Carlo</option>
+                            <option>Salão Royal Garden</option>
+                            <option>Espaço Village</option>
+                            <option>Salão Premier II</option>
+                            <option>Espaço Vivace</option>
+                            <option>Salão Riviera II</option>
+                            <option>Espaço Allegra</option>
+                            <option>Salão Ouro Branco II</option>
+                            <option>Espaço Horizon</option>
+                            <option>Salão Monte Verde</option>
+                            <option>Espaço Jardim Europa</option>
+                            <option>Salão Allegro II</option>
+                            <option>Espaço Vila Nova</option>
+                            <option>Salão Platinum II</option>
+                            <option>Espaço Jardim Real</option>
+                            <option>Salão Bella Vista</option>
+                            <option>Espaço Lumina</option>
+                            <option>Salão Estilo</option>
+                            <option>Espaço Allegretto</option>
+                            <option>Salão Primavera</option>
+                            <option>Espaço Golden Hall</option>
+                            <option>Salão Jardim Bela Vida</option>
+                            <option>Espaço Magnifique</option>
+                            <option>Salão Elite II</option>
+                            <option>Espaço Tradição</option>
+                            <option>Salão Horizonte</option>
+                            <option>Espaço Viva La Vida</option>
+                            <option>Salão Royal Palace</option>
+                            <option>Espaço Blue Garden</option>
+                            <option>Salão Platinum Gold</option>
+                            <option>Espaço Royal Light</option>
+                            <option>Salão Jardim Europa II</option>
+                            <option>Espaço Bella Noite</option>
+                            <option>Salão Cristal Palace</option>
+                            <option>Espaço Luxor</option>
+                            <option>Salão Garden Prime</option>
+                            <option>Espaço Monte Azul</option>
+                            <option>Salão Crystal Light</option>
+                            <option>Espaço Vale Encantado</option>
+                            <option>Salão Roma II</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input id="Valor" class="form-control form-control-readonly" placeholder="Valor total" readonly /></td>
+                    <!-- Placeholder = Espaço reservado ("instrução para o usuário antes dele digitar / textarea = Para o tamanho do campo se adeque com o tamanho idea da descrição") -->
+                    <td><textarea id="Descricao" class="form-control" placeholder="Descrição"></textarea></td>
+                    <td><textarea id ="Observacoes" class="form-control" placeholder="Observacoes adicionais"></textarea></td>
+                    <!-- onclick = ao clicar (Tal coisa acontece quando se clica, nesse caso, o botão) -->
+                    <td><button class="btn btn-success btn-block" onclick="adicionarOuAtualizarReserva()">Confirmar Reserva</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- BUSCAR -->
+        <div class="card">
+            <h2>Buscar Referências</h2>
+            <table>
+                <tr>
+                    <td><input id="filtroId" class="form-control" placeholder="ID" type="number" /></td>
+                    <td><input id="filtroNome" class="form-control" placeholder="Nome" /></td>
+                    <td><input id="filtroTelefone" class="form-control" placeholder="Telefone" /></td>                   
+                </tr>
+                <tr>
+                    <td><input id="filtroTamanho" class="form-control" placeholder="Tamanho" /></td>
+                    <td><input id="filtroNomeLocal" class="form-control" placeholder="Nome do Local" /></td>
+                    <td><input id="filtroDescricao" class="form-control" placeholder="Descrição" /></td>
+                </tr>
+                <tr>
+                    <td><button class="btn btn-primary" onclick="filtrarReservas()">Pesquisar</button></td>
+                    <td><button class="btn btn-warning" onclick="limparFiltros()">Limpar</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- TABELA DE RESERVAS -->
+        <div class="research">
+            <h2>Tabela De Reservas</h2>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <!-- table head = cabeçalho -->
+                    <thead>
+                        <tr>
+                            <!-- table header = célula cabeçalho, td só que para o cabeçalho -->
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>Início</th>
+                            <th>Fim</th>
+                            <th>Dias</th>
+                            <th>Tamanho</th>
+                            <th>Local</th>
+                            <th>Valor</th>
+                            <th>Descrição</th>
+                            <th>Observações</th>
+                            <th>Ações</th>
+                        </tr>  
+                    </thead>
+                    <!-- table body = corpo da tabela -->
+                    <tbody id="tabelaReservas">
+                        <!-- Dados serão inseridos aqui pelo JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURAÇÕES E DADOS ESTÁTICOS
+        // ============================================
+        
+        // URL base da API, para centralizar a URL base da API, facilitando a manutenção e evitando repetir o endereço em várias partes do código
+        // É uma const, pois não deve ser alterada durante a execução
+        const API_URL = 'http://localhost:5045';
+        
+        // Variável para controlar se estamos editando (armazena o ID)
+        // É uma let, pois seu valor muda conforme a edição
+        let idEdicao = null;
+        
+        // Mapeamento de salas para tamanhos (linkar cada sala com seu tamanho adequado)
+        const tamanhosSalas = {
+            "Salão Ouro Branco": "Pequeno",
+            "Espaço Bella Festa": "Medio",
+            "Salão Imperial": "Grande",
+            "Salão Jardim Encantado": "Medio",
+            "Espaço Premier": "Grande",
+            "Salão Diamante": "Grande",
+            "Espaço Viva Eventos": "Pequeno",
+            "Salão Harmonia": "Medio",
+            "Espaço Estilo & Festa": "Grande",
+            "Salão Crystal": "Grande",
+            "Espaço Real": "Pequeno",
+            "Salão do Lago": "Medio",
+            "Espaço Aurora": "Pequeno",
+            "Salão Elite": "Medio",
+            "Espaço Bela Vista": "Grande",
+            "Salão Garden Hall": "Grande",
+            "Espaço Celebration": "Medio",
+            "Salão Villa Real": "Pequeno",
+            "Espaço Golden": "Grande",
+            "Salão Riviera": "Medio",
+            "Espaço Diamantina": "Pequeno",
+            "Salão Mirante": "Grande",
+            "Espaço Platinum": "Grande",
+            "Salão Roma": "Pequeno",
+            "Espaço Magnólia": "Medio",
+            "Salão Harmonia II": "Medio",
+            "Espaço Grand Palace": "Grande",
+            "Salão Versatille": "Medio",
+            "Espaço Allegro": "Medio",
+            "Salão Imperial II": "Grande",
+            "Espaço Aurora II": "Pequeno",
+            "Salão Bela Arte": "Pequeno",
+            "Espaço Monte Carlo": "Grande",
+            "Salão Royal Garden": "Grande",
+            "Espaço Village": "Medio",
+            "Salão Premier II": "Grande",
+            "Espaço Vivace": "Medio",
+            "Salão Riviera II": "Medio",
+            "Espaço Allegra": "Medio",
+            "Salão Ouro Branco II": "Pequeno",
+            "Espaço Horizon": "Grande",
+            "Salão Monte Verde": "Medio",
+            "Espaço Jardim Europa": "Grande",
+            "Salão Allegro II": "Medio",
+            "Espaço Vila Nova": "Medio",
+            "Salão Platinum II": "Grande",
+            "Espaço Jardim Real": "Medio",
+            "Salão Bella Vista": "Grande",
+            "Espaço Lumina": "Medio",
+            "Salão Estilo": "Pequeno",
+            "Espaço Allegretto": "Pequeno",
+            "Salão Primavera": "Medio",
+            "Espaço Golden Hall": "Grande",
+            "Salão Jardim Bela Vida": "Medio",
+            "Espaço Magnifique": "Grande",
+            "Salão Elite II": "Medio",
+            "Espaço Tradição": "Pequeno",
+            "Salão Horizonte": "Grande",
+            "Espaço Viva La Vida": "Medio",
+            "Salão Royal Palace": "Grande",
+            "Espaço Blue Garden": "Medio",
+            "Salão Platinum Gold": "Grande",
+            "Espaço Royal Light": "Medio",
+            "Salão Jardim Europa II": "Grande",
+            "Espaço Bella Noite": "Medio",
+            "Salão Cristal Palace": "Grande",
+            "Espaço Luxor": "Grande",
+            "Salão Garden Prime": "Grande",
+            "Espaço Monte Azul": "Medio",
+            "Salão Crystal Light": "Pequeno",
+            "Espaço Vale Encantado": "Medio",
+            "Salão Roma II": "Pequeno"
+        };
+
+        // Preços por tamanho (linkar cada tamanho com seu valor adequado)
+        const precoPorTamanho = {
+            "Pequeno": 800,
+            "Medio": 1200,
+            "Grande": 1800
+        };
+
+        // Descrições das salas (linkar cada sala com sua descrição adequada)
+        const descricoesSalas = {
+            "Salão Ouro Branco": "Salão amplo com capacidade para 200 pessoas e climatização completa",
+            "Espaço Bella Festa": "Ambiente moderno com iluminação de LED e pista de dança",
+            "Salão Imperial": "Espaço elegante com palco e cozinha industrial",
+            "Salão Jardim Encantado": "Área arborizada com jardim e pergolado para cerimônias",
+            "Espaço Premier": "Ambiente sofisticado com estrutura para eventos corporativos",
+            "Salão Diamante": "Salão com palco, camarim e iluminação profissional",
+            "Espaço Viva Eventos": "Salão versátil para festas de médio porte",
+            "Salão Harmonia": "Espaço climatizado com estacionamento e área gourmet",
+            "Espaço Estilo & Festa": "Ambiente moderno e totalmente adaptável",
+            "Salão Crystal": "Salão com estrutura de som e iluminação integrada",
+            "Espaço Real": "Ambiente climatizado com palco e cozinha equipada",
+            "Salão do Lago": "Vista para o lago e espaço externo para cerimônias",
+            "Espaço Aurora": "Decoração moderna com painéis de LED",
+            "Salão Elite": "Espaço premium com climatização e estrutura completa",
+            "Espaço Bela Vista": "Vista panorâmica e área verde ao redor",
+            "Salão Garden Hall": "Área para eventos ao ar livre com cobertura retrátil",
+            "Espaço Celebration": "Ambiente moderno e climatizado com decoração neutra",
+            "Salão Villa Real": "Espaço rústico com acabamento em madeira",
+            "Espaço Golden": "Salão luxuoso com palco, pista e iluminação cenográfica",
+            "Salão Riviera": "Ambiente clean e climatizado com estrutura moderna",
+            "Espaço Diamantina": "Espaço aconchegante ideal para eventos familiares",
+            "Salão Mirante": "Vista panorâmica da cidade e estacionamento privativo",
+            "Espaço Platinum": "Ambiente moderno com estrutura para casamentos",
+            "Salão Roma": "Decoração clássica e iluminação quente",
+            "Espaço Magnólia": "Salão com área verde e estacionamento amplo",
+            "Salão Harmonia II": "Ambiente climatizado com isolamento acústico",
+            "Espaço Grand Palace": "Salão luxuoso com palco e área VIP",
+            "Salão Versatille": "Espaço modular adaptável para qualquer tipo de evento",
+            "Espaço Allegro": "Ambiente acolhedor e moderno com som ambiente",
+            "Salão Imperial II": "Espaço nobre com palco, jardim e estrutura completa",
+            "Espaço Aurora II": "Ambiente moderno com decoração elegante e iluminação personalizada",
+            "Salão Bela Arte": "Espaço climatizado ideal para pequenas recepções",
+            "Espaço Monte Carlo": "Ambiente sofisticado com estrutura de som e iluminação",
+            "Salão Royal Garden": "Área ajardinada com gazebo e fonte decorativa",
+            "Espaço Village": "Espaço moderno com estacionamento amplo",
+            "Salão Premier II": "Salão climatizado com estrutura completa para eventos",
+            "Espaço Vivace": "Ambiente moderno com área externa para coquetéis",
+            "Salão Riviera II": "Espaço elegante com palco e iluminação de destaque",
+            "Espaço Allegra": "Ambiente acolhedor ideal para aniversários e formaturas",
+            "Salão Ouro Branco II": "Salão nobre com vista panorâmica e climatização total",
+            "Espaço Horizon": "Espaço moderno com iluminação natural ampla",
+            "Salão Monte Verde": "Ambiente rústico com decoração campestre",
+            "Espaço Jardim Europa": "Salão sofisticado com jardins externos integrados",
+            "Salão Allegro II": "Ambiente moderno com acústica aprimorada",
+            "Espaço Vila Nova": "Salão prático e versátil para qualquer tipo de evento",
+            "Salão Platinum II": "Espaço premium com iluminação cenográfica",
+            "Espaço Jardim Real": "Área verde com espaço para cerimônias ao ar livre",
+            "Salão Bella Vista": "Ambiente elevado com vista panorâmica",
+            "Espaço Lumina": "Espaço iluminado com LED e decoração clean",
+            "Salão Estilo": "Espaço compacto e funcional",
+            "Espaço Allegretto": "Ambiente pequeno ideal para eventos intimistas",
+            "Salão Primavera": "Espaço florido com decoração temática",
+            "Espaço Golden Hall": "Salão de luxo com palco e auditório integrados",
+            "Salão Jardim Bela Vida": "Ambiente externo com jardins integrados",
+            "Espaço Magnifique": "Espaço elegante e amplo com estrutura completa",
+            "Salão Elite II": "Ambiente climatizado com acabamento premium",
+            "Espaço Tradição": "Salão rústico inspirado em elementos regionais",
+            "Salão Horizonte": "Espaço amplo com vista panorâmica",
+            "Espaço Viva La Vida": "Ambiente moderno com área para dança",
+            "Salão Royal Palace": "Salão de gala com decoração luxuosa",
+            "Espaço Blue Garden": "Ambiente externo com iluminação azul decorativa",
+            "Salão Platinum Gold": "Espaço nobre com acabamento dourado",
+            "Espaço Royal Light": "Ambiente claro e sofisticado",
+            "Salão Jardim Europa II": "Salão moderno com jardins renovados",
+            "Espaço Bella Noite": "Ambiente intimista com iluminação suave",
+            "Salão Cristal Palace": "Espaço luxuoso com lustres de cristal",
+            "Espaço Luxor": "Ambiente premium com arquitetura moderna",
+            "Salão Garden Prime": "Espaço amplo com jardins ao redor",
+            "Espaço Monte Azul": "Ambiente acolhedor com decoração azul",
+            "Salão Crystal Light": "Espaço pequeno com iluminação de destaque",
+            "Espaço Vale Encantado": "Ambiente externo com paisagem natural",
+            "Salão Roma II": "Espaço clássico inspirado em arquitetura italiana"
+        };
+
+        // ============================================
+        // FUNÇÕES DE CÁLCULO E ATUALIZAÇÃO
+        // ============================================
+        
+        // Calcula o valor total baseado na sala e dias alugados
+        function calcularValor() {
+            const sala = document.getElementById("NomeLocal").value; // Pega a sala pelo nome, logo, a informação do tamanho/ preço
+            const dias = parseInt(document.getElementById("DiasAlugados").value); // Pega a quantidade de dias
+            
+            // Se não houver sala selecionada ou dias inválidos, retorna 0
+            if (!sala || !dias || dias < 1) return 0;
+
+            const tamanho = tamanhosSalas[sala]; // Obtém o tamanho da sala selecionada
+            const valorDia = precoPorTamanho[tamanho]; // Pega o valor do tamanho da sala selecionada
+
+            return valorDia * dias;  // Calcular o valor
+        }
+        
+        // Atualiza o campo de valor formatado em reais, só pra deixar bonitinho
+        function atualizarValor() {
+            const valor = calcularValor();
+            document.getElementById("Valor").value = 
+                valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // Atualiza tamanho, descrição e valor quando a sala é alterada
+        document.getElementById("NomeLocal").addEventListener("change", function () {
+            const sala = this.value;
+
+            // Preenche o campo Tamanho automaticamente
+            const tamanho = tamanhosSalas[sala];  // Busca o tamanho
+            document.getElementById("Tamanho").value = tamanho || ""; // Preenche o campo, menos se não encontrar (deixará vazio)  
+
+            // Preenche o campo Descrição automaticamente
+            const descricao = descricoesSalas[sala]; // Busca a descrição
+            document.getElementById("Descricao").value = descricao || ""; // Preenche o campo, menos se não encontrar (deixará vazio)
+            
+            // Atualiza o valor total
+            atualizarValor();
+        });
+
+        // Atualiza o valor quando os dias são alterados
+        document.getElementById("DiasAlugados").addEventListener("input", atualizarValor);
+
+        // ============================================
+        // FUNÇÕES DE COMUNICAÇÃO COM A API (CRUD)
+        // ============================================
+        
+        // READ - Carrega todas as reservas da API e exibe na tabela
+        async function carregarReservas() { // Async é para a função funcionar sem bloquear o fluxo do resto da API,
+            try { // Try é para is erros em potencial
+                // Faz uma chamada para a API pedindo todas as reservas
+                // O "await" faz o código esperar a resposta antes de continuar
+                const response = await fetch(`${API_URL}/reservas`);
+                
+                if (!response.ok) { // Verifica se a resposta realmente deu certo, "response.ok" é true quando deu tudo certo
+                    throw new Error('Erro ao carregar reservas');
+                }
+                
+                const reservas = await response.json();
+                exibirReservas(reservas);
+            } catch (error) { //Caso houve um erro durante o try
+                console.error('Erro ao carregar reservas:', error);
+                alert('Erro ao carregar as reservas. Verifique se a API está rodando.');
+            }
+        }
+
+        // Exibe as reservas na tabela
+        function exibirReservas(reservas) {
+            const tbody = document.getElementById('tabelaReservas'); // Mostrar as reservas no corpo da tabela
+            tbody.innerHTML = ''; // Limpa a tabela
+ 
+            reservas.forEach(reserva => { //Para cada reserva, criará uma linha (tr) nova
+                const tr = document.createElement('tr');
+                
+                // Calcula a data de fim
+                const dataInicio = new Date(reserva.dataInicio);
+                const dataFim = new Date(dataInicio);
+                dataFim.setDate(dataFim.getDate() + reserva.diasAlugados); //O atributo dataFim recebe a data de início + quantidade de dias reservados
+                
+                // Formata as datas
+                const dataInicioFormatada = dataInicio.toLocaleDateString('pt-BR');
+                const dataFimFormatada = dataFim.toLocaleDateString('pt-BR');
+                
+                // Formata o valor
+                const valorFormatado = reserva.valorTotal.toLocaleString('pt-BR', { 
+                    style: 'currency', 
+                    currency: 'BRL' 
+                });
+                
+                // Traduz o enum Tamanho (0=Pequeno, 1=Medio, 2=Grande)
+                const tamanhos = ['Pequeno', 'Medio', 'Grande'];
+                const tamanhoTexto = tamanhos[reserva.tamanho] || reserva.tamanho;
+                
+                // Preenche cada linha com os dados certos da reserva
+                // Crase (`) é para que o cifrão ($) coloqye as variáveis dentro do HTML
+                tr.innerHTML = ` 
+                    <td>${reserva.id}</td>
+                    <td>${reserva.nome}</td>
+                    <td>${reserva.telefone}</td>
+                    <td>${dataInicioFormatada}</td>
+                    <td>${dataFimFormatada}</td>
+                    <td>${reserva.diasAlugados}</td>
+                    <td>${tamanhoTexto}</td>
+                    <td>${reserva.nomeLocal}</td>
+                    <td>${valorFormatado}</td>
+                    <td>${reserva.descricao}</td>
+                    <td>${reserva.observacoes || ''}</td>
+                    <td>
+                        
+                        <button class="btn-edit" onclick="editarReserva(${reserva.id})">Editar</button>
+                        <button class="btn-delete" onclick="deletarReserva(${reserva.id})">Deletar</button>
+                    </td>
+                `;
+                
+                tbody.appendChild(tr); // Adiciona a linha pronta dentro do corpo da tabela
+            });
+        }
+
+        // CREATE/UPDATE - Adiciona ou atualiza uma reserva
+        async function adicionarOuAtualizarReserva() {
+            // Coleta os dados do formulário que o usuário digitou
+            const nome = document.getElementById('Nome').value.trim();
+            const telefone = document.getElementById('Telefone').value.trim();
+            const dataInicio = document.getElementById('DataInicio').value;
+            const diasAlugados = parseInt(document.getElementById('DiasAlugados').value);
+            const tamanhoTexto = document.getElementById('Tamanho').value;
+            const nomeLocal = document.getElementById('NomeLocal').value;
+            const valorTotal = calcularValor(); // Chama a função para calcular o valor
+            const descricao = document.getElementById('Descricao').value.trim();
+            const observacoes = document.getElementById('Observacoes').value.trim();
+
+            // Validações
+            if (!nome) {
+                alert('Por favor, preencha o nome.');
+                return;
+            }
+            if (!telefone) {
+                alert('Por favor, preencha o telefone.');
+                return;
+            }
+            if (!dataInicio) {
+                alert('Por favor, selecione a data de início.');
+                return;
+            }
+            if (!diasAlugados || diasAlugados < 1) {
+                alert('Por favor, informe a quantidade de dias (mínimo 1).');
+                return;
+            }
+            if (!nomeLocal) {
+                alert('Por favor, selecione uma sala.');
+                return;
+            }
+
+            // Converte o tamanho de texto para enum (Pequeno=0, Medio=1, Grande=2), isso porque a API usa ENUM (0, 1 ou 2)
+            const tamanhoEnum = tamanhoTexto === 'Pequeno' ? 0 : 
+                               tamanhoTexto === 'Medio' ? 1 : 2;
+
+            // Monta o objeto da reserva
+            const reserva = {
+                nome: nome,
+                telefone: telefone,
+                dataInicio: dataInicio,
+                diasAlugados: diasAlugados,
+                tamanho: tamanhoEnum,
+                nomeLocal: nomeLocal,
+                valorTotal: valorTotal,
+                descricao: descricao,
+                observacoes: observacoes
+            };
+
+            try {
+                let response;
+                
+                // Se estamos editando, faz PUT, senão faz POST
+                if (idEdicao) {
+                    reserva.id = idEdicao; // Coloca o ID dentro do objeto para enviar no PUT
+                    response = await fetch(`${API_URL}/reservas/${idEdicao}`, { // Envia a requisição PUT para atualizar a reserva
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(reserva) // Converte o objeto reserva em JSON
+                    });
+                    
+                    if (response.ok) {
+                        alert('Reserva atualizada com sucesso!');
+                    }
+                } else {
+                    // Se NÃO tem id, significa que é um cadastro novo, envia um POST para criar
+                    response = await fetch(`${API_URL}/reservas`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(reserva)
+                    });
+                    
+                    if (response.ok) {
+                        alert('Reserva criada com sucesso!');
+                    }
+                }
+
+                if (!response.ok) {
+                    throw new Error('Erro ao salvar reserva');
+                }
+
+                // Limpa o formulário e recarrega a tabela
+                limparFormulario();
+                carregarReservas();
+
+            } catch (error) {
+                console.error('Erro ao salvar reserva:', error);
+                alert('Erro ao salvar a reserva. Tente novamente.');
+            }
+        }
+
+        // UPDATE - Carrega os dados de uma reserva para edição
+        async function editarReserva(id) {
+            try {
+                // Faz uma requisição GET para pegar os dados da reserva pelo ID / `${API_URL}/reservas/${id}` -> exemplo: http://localhost:5045/reservas/3
+
+                const response = await fetch(`${API_URL}/reservas/${id}`);
+                
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar reserva');
+                }
+                
+                // Converte a resposta (que vem em JSON) para um objeto JavaScript
+                const reserva = await response.json();
+                
+                // Preenche o formulário com os dados da reserva
+                document.getElementById('Id').value = reserva.id;
+                document.getElementById('Nome').value = reserva.nome;
+                document.getElementById('Telefone').value = reserva.telefone;
+                document.getElementById('DataInicio').value = reserva.dataInicio;
+                document.getElementById('DiasAlugados').value = reserva.diasAlugados;
+                document.getElementById('NomeLocal').value = reserva.nomeLocal;
+                document.getElementById('Observacoes').value = reserva.observacoes || '';
+                
+                // Atualiza tamanho, descrição e valor automaticamente
+                const tamanhos = ['Pequeno', 'Medio', 'Grande'];
+                const tamanhoTexto = tamanhos[reserva.tamanho];
+                document.getElementById('Tamanho').value = tamanhoTexto;
+                document.getElementById('Descricao').value = reserva.descricao;
+                atualizarValor();
+                
+                // Marca que estamos editando
+                idEdicao = id;
+                document.getElementById('tituloForm').textContent = 'Editar Reserva';
+                
+                // Rola a página para o topo 
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error('Erro ao carregar reserva para edição:', error);
+                alert('Erro ao carregar a reserva para edição.');
+            }
+        }
+
+        // DELETE - Deleta uma reserva
+        async function deletarReserva(id) {
+            if (!confirm('Tem certeza que deseja deletar esta reserva?')) {
+                return; // Se o usuário clicar em cancelar, a fnção é parada
+            }
+
+            try {
+                // Envia uma requisição DELETE para a API, para a URL ficar algo como: http://localhost:5045/reservas/3
+                const response = await fetch(`${API_URL}/reservas/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao deletar reserva');
+                }
+
+                alert('Reserva deletada com sucesso!');
+                carregarReservas();
+
+            } catch (error) {
+                console.error('Erro ao deletar reserva:', error);
+                alert('Erro ao deletar a reserva. Tente novamente.');
+            }
+        }
+
+        // ============================================
+        // FUNÇÕES DE FILTRO E BUSCA
+        // ============================================
+        
+        // Filtra as reservas com base nos campos de busca
+        async function filtrarReservas() {
+            try {
+                // Primeiro buscamos TODAS as reservas da API, porque o filtro será aplicado localmente (no JavaScript)
+                const response = await fetch(`${API_URL}/reservas`);
+                
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar reservas');
+                }
+                
+                let reservas = await response.json(); // Converte a resposta para JSON (lista de reservas)
+                
+                // Pega os valores dos filtros
+                const filtroId = document.getElementById('filtroId').value.trim();
+                const filtroNome = document.getElementById('filtroNome').value.trim().toLowerCase();
+                const filtroTelefone = document.getElementById('filtroTelefone').value.trim();
+                const filtroTamanho = document.getElementById('filtroTamanho').value.trim().toLowerCase();
+                const filtroNomeLocal = document.getElementById('filtroNomeLocal').value.trim().toLowerCase();
+                const filtroDescricao = document.getElementById('filtroDescricao').value.trim().toLowerCase();
+                
+                // Aplica os filtros
+                if (filtroId) { // Filtra pelo ID (comparação exata)
+                    reservas = reservas.filter(r => r.id === parseInt(filtroId));
+                }
+                if (filtroNome) { // Filtra pelo nome (busca por parte do nome)
+                    reservas = reservas.filter(r => r.nome.toLowerCase().includes(filtroNome));
+                }
+                if (filtroTelefone) { // Filtra pelo telefone (também parcial)
+                    reservas = reservas.filter(r => r.telefone.includes(filtroTelefone));
+                }
+                if (filtroTamanho) { // Filtra pelo tamanho (Pequeno/Medio/Grande -> 0/1/2)
+                    const tamanhos = ['pequeno', 'medio', 'grande'];
+                    const tamanhoIndex = tamanhos.indexOf(filtroTamanho);
+                    if (tamanhoIndex !== -1) { // Validação
+                        reservas = reservas.filter(r => r.tamanho === tamanhoIndex);
+                    }
+                }
+                if (filtroNomeLocal) {
+                    reservas = reservas.filter(r => r.nomeLocal.toLowerCase().includes(filtroNomeLocal));
+                }
+                if (filtroDescricao) {
+                    reservas = reservas.filter(r => r.descricao.toLowerCase().includes(filtroDescricao));
+                }
+                
+                exibirReservas(reservas);
+
+            } catch (error) {
+                console.error('Erro ao filtrar reservas:', error);
+                alert('Erro ao filtrar as reservas.');
+            }
+        }
+
+        // Limpa os filtros de busca
+        function limparFiltros() {
+            document.getElementById('filtroId').value = '';
+            document.getElementById('filtroNome').value = '';
+            document.getElementById('filtroTelefone').value = '';
+            document.getElementById('filtroTamanho').value = '';
+            document.getElementById('filtroNomeLocal').value = '';
+            document.getElementById('filtroDescricao').value = '';
+            
+            // Recarrega todas as reservas
+            carregarReservas();
+        }
+
+        // ============================================
+        // FUNÇÕES AUXILIARES
+        // ============================================
+        
+        // Limpa o formulário de cadastro/edição
+        function limparFormulario() {
+            document.getElementById('Id').value = '';
+            document.getElementById('Nome').value = '';
+            document.getElementById('Telefone').value = '';
+            document.getElementById('DataInicio').value = '';
+            document.getElementById('DiasAlugados').value = '';
+            document.getElementById('Tamanho').value = '';
+            document.getElementById('NomeLocal').value = '';
+            document.getElementById('Valor').value = '';
+            document.getElementById('Descricao').value = '';
+            document.getElementById('Observacoes').value = '';
+            
+            // Reseta o modo de edição
+            idEdicao = null;
+            document.getElementById('tituloForm').textContent = 'Nova Reserva';
+        }
+
+        // ============================================
+        // INICIALIZAÇÃO
+        // ============================================
+        
+        // Carrega as reservas quando a página é carregada
+        window.addEventListener('load', function() {
+            carregarReservas();
+        });
+    </script>
+</body>
+</html>
